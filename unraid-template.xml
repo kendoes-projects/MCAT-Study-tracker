@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>mcat-study-clock</Name>
+  <Repository>localhost:5211/mcat-study-clock:latest</Repository>
+  <Registry/>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support/>
+  <Project/>
+  <Overview>MCAT Study Clock: study timer, daily check-in, AAMC content checklist, progress model and Anki import. Data is saved to store.json in the Data folder.</Overview>
+  <Category>Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:3000]/</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/kendoes-projects/MCAT-Study-tracker/main/public/icon.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="WebUI Port" Target="3000" Default="8790" Mode="tcp" Description="Port you open the page on: http://[server-ip]:this-port" Type="Port" Display="always" Required="true" Mask="false">8790</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/mcat-study-clock" Mode="rw" Description="Where your study log is saved (store.json). Back this up with appdata." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mcat-study-clock</Config>
+  <Config Name="Password" Target="APP_PASSWORD" Default="" Mode="" Description="Password for the sign-in page. Leave blank to turn sign-in off. Changing it signs out every device." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Username" Target="APP_USERNAME" Default="" Mode="" Description="Optional. When set, the sign-in page asks for this username as well as the password." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Local model URL" Target="LOCAL_LLM_URL" Default="" Mode="" Description="Optional. Ollama or other OpenAI-compatible server for weekly reviews, e.g. http://SERVER_IP:11434. Used instead of the Anthropic key when set." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Local model name" Target="LOCAL_LLM_MODEL" Default="qwen2.5:7b" Mode="" Description="Model name as Ollama lists it (ollama list)." Type="Variable" Display="always" Required="false" Mask="false">qwen2.5:7b</Config>
+  <Config Name="Anthropic API key" Target="ANTHROPIC_API_KEY" Default="" Mode="" Description="Optional fallback when no local model is set. Key from console.anthropic.com, billed per use." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Claude model" Target="ANTHROPIC_MODEL" Default="claude-sonnet-5-5" Mode="" Description="Model used for weekly reviews." Type="Variable" Display="advanced" Required="false" Mask="false">claude-sonnet-5-5</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode="" Description="Used for day boundaries in logs." Type="Variable" Display="advanced" Required="false" Mask="false">America/New_York</Config>
+</Container>

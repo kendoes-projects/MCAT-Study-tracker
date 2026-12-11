@@ -1,0 +1,15 @@
+services:
+  mcat-study-clock:
+    build: .
+    image: mcat-study-clock:latest
+    container_name: mcat-study-clock
+    user: "99:100"         # Unraid nobody:users, so appdata stays writable
+    restart: unless-stopped
+    ports:
+      - "8790:3000"          # open http://<server-ip>:8790
+    volumes:
+      - /mnt/user/appdata/mcat-study-clock:/data
+    environment:
+      - APP_PASSWORD=        # optional: set to require a password
+      - ANTHROPIC_API_KEY=   # optional: turns on "Ask Claude for a weekly review"
+      - TZ=America/New_York
